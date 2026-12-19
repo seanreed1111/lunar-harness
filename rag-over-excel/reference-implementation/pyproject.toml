@@ -1,0 +1,65 @@
+[project]
+name = "xlqa"
+version = "0.1.0"
+description = "Question answering over Excel workbooks with cell-level citations"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx2>=2.18.1",
+    "openpyxl>=3.1.5",
+    "pydantic>=2.14.4",
+    "rank-bm25>=0.2.2",
+]
+
+[project.scripts]
+xlqa = "xlqa.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xlqa"]
+exclude = ["**/tests"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["**/tests"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+addopts = ["--strict-markers", "-m", "not live"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls the real Mistral API (needs MISTRAL_API_KEY and MISTRAL_MODEL)"]
+
+[tool.ruff]
+include = ["pyproject.toml", "src/**/*.py"]
+src = ["src"]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "TID", "BLE"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.isort]
+known-first-party = ["xlqa"]
+
+[tool.ty.src]
+include = ["src"]
+
+[tool.ty.rules]
+all = "error"

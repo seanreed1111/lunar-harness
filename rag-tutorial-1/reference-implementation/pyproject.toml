@@ -1,0 +1,60 @@
+[project]
+name = "pdf-rag"
+version = "0.1.0"
+description = "Answer questions about a folder of PDFs, with checked file-and-page citations."
+requires-python = ">=3.12"
+dependencies = [
+    "faiss-cpu",
+    "langchain",
+    "langchain-anthropic",
+    "langchain-openai",
+    "langchain-pymupdf4llm",
+    "langchain-text-splitters",
+    "langgraph",
+    "numpy",
+    "pydantic",
+]
+
+[project.scripts]
+pdf-rag = "pdf_rag.cli:main"
+
+[dependency-groups]
+dev = ["pymupdf", "pytest", "ruff", "ty"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdf_rag"]
+exclude = ["**/tests"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["**/tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+addopts = ["--strict-markers"]
+
+[tool.ruff]
+include = ["pyproject.toml", "src/**/*.py"]
+src = ["src"]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I", "TID"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pdf_rag"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ty.src]
+include = ["src"]
+
+[tool.ty.rules]
+all = "error"

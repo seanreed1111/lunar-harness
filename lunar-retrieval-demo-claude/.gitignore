@@ -1,0 +1,132 @@
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+
+# ---------------------------------------------------------------------------
+# Secrets and local config: never commit
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.env
+!*.env.example
+.envrc
+.secrets/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+.netrc
+.pypirc
+
+# ---------------------------------------------------------------------------
+# Python bytecode and native builds
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.dll
+
+# ---------------------------------------------------------------------------
+# Virtual environments (uv creates .venv; uv.lock and .python-version stay tracked)
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-env/
+__pypackages__/
+
+# ---------------------------------------------------------------------------
+# Packaging and build output (hatch / uv build)
+# ---------------------------------------------------------------------------
+build/
+dist/
+wheels/
+sdist/
+*.egg-info/
+*.egg
+.eggs/
+.installed.cfg
+pip-wheel-metadata/
+share/python-wheels/
+MANIFEST
+.hatch/
+
+# ---------------------------------------------------------------------------
+# Tests, coverage and tool caches
+# ---------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+htmlcov/
+.hypothesis/
+.tox/
+.nox/
+junit*.xml
+.cache/
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.benchmarks/
+cython_debug/
+
+# ---------------------------------------------------------------------------
+# Notebooks and data science
+# ---------------------------------------------------------------------------
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+*.ipynb_meta
+mlruns/
+wandb/
+.dvc/tmp/
+
+# ---------------------------------------------------------------------------
+# Logs, temp files and local databases
+# ---------------------------------------------------------------------------
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.sqlite
+*.sqlite3
+*.pid
+
+# ---------------------------------------------------------------------------
+# Editors and OS files
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+*.code-workspace
+.history/
+.DS_Store
+Thumbs.db
+desktop.ini
+Zone.Identifier
+*:Zone.Identifier

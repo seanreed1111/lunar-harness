@@ -1,0 +1,7 @@
+case_id,question,user_id,expected_status,expected_value,expected_sources,why
+KA-1,Total exposure to Acme Corp as of 2026-12-31?,sean,answered,1750000,EXP-002;EXP-003,"Exact lookup with date filter, join grain and units"
+KA-2,Exposure to Globex as of 2026-12-31?,sean,absent,,SNAP-2026-12-31,"Genuine absence, provable from a complete snapshot"
+KA-3,Exposure to Acme Corp as of 2026-06-30?,sean,unanswered,,,No data for that date: must not say zero
+KA-4,Exposure to Initech as of 2026-12-31?,sean,unanswered,,,Permission enforced in the tool (Initech is a rates counterparty)
+KA-5,How are amounts stored in thousands reported?,sean,answered,,POL-001,Document retrieval with a citation
+KA-6,Total exposure to Acme Corp as of 2026-12-31?,sean,failed,,,"Same question as KA-1, but the model API times out: a failed run must look failed"

@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Readers create these working copies from starter-repos/*.bundle
+/*/workspace/
+
+# Per-tutorial beads tracker state, kept local only
+/lunar-retrieval-demo-claude/.beads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

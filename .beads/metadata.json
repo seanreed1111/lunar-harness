@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "tutorials",
+  "project_id": "3ca9b650-c781-4e88-b161-0fab3001e937"
+}

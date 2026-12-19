@@ -1,0 +1,232 @@
+{
+  "about": "Answer key for the RAG-over-Excel requirements, section 5.3. Fictional data. 'table' is a stable table key: <file>|<sheet>|<top-left header cell>. Values are in base units (USD, bps, a fraction for percent, ratio). Every expected figure was checked by hand against the workbooks and against generate_sample_data.py.",
+  "cases": [
+    {
+      "id": "Q-1",
+      "question": "What is the spread on Meridian's term loan?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "columns": ["Spread (bps)"],
+         "where": [{"column": "Loan ID", "op": "eq", "value": "BTC-L005"}]}
+      ],
+      "expected_values": [{"value": 575, "unit": "bps"}],
+      "required_cells": ["loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!H10"],
+      "tests": "lookup, header context, units"
+    },
+    {
+      "id": "Q-2",
+      "question": "What is our total funded exposure to Industrials?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "aggregate", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "op": "sum",
+         "columns": ["Funded ($000)"], "where": [{"column": "Sector", "op": "eq", "value": "Industrials"}]}
+      ],
+      "expected_values": [{"value": 85500000, "unit": "USD"}],
+      "required_cells": [
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!G9",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!G14",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!G17"
+      ],
+      "tests": "aggregation over every matching row, thousands"
+    },
+    {
+      "id": "Q-3",
+      "question": "How much have we lent to Ironclad in total?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "aggregate", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "op": "sum",
+         "columns": ["Commitment ($000)"],
+         "where": [{"column": "Borrower", "op": "eq", "value": "Ironclad Fabrication Inc."}]},
+        {"tool": "aggregate", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "op": "sum",
+         "columns": ["Funded ($000)"],
+         "where": [{"column": "Borrower", "op": "eq", "value": "Ironclad Fabrication Inc."}]}
+      ],
+      "expected_values": [{"value": 52500000, "unit": "USD"}, {"value": 47500000, "unit": "USD"}],
+      "required_cells": [
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!F9",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!F17",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!G9",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!G17"
+      ],
+      "tests": "entity names: 'Ironclad Fabrication Inc.' and 'Ironclad Fabrication, Inc.' are one borrower"
+    },
+    {
+      "id": "Q-4",
+      "question": "Did Ironclad pass its leverage covenant in Q3 2026?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "covenant_compliance_tracker.xlsx|Tracker|A1",
+         "columns": ["Threshold", "Actual", "Status"],
+         "where": [{"column": "Borrower", "op": "eq", "value": "Ironclad"},
+                   {"column": "Test Period", "op": "eq", "value": "Q3 2026"}]}
+      ],
+      "expected_values": [{"value": 5.09, "unit": "ratio"}, {"value": 4.75, "unit": "ratio"}],
+      "required_cells": ["covenant_compliance_tracker.xlsx Tracker!F17", "covenant_compliance_tracker.xlsx Tracker!H17"],
+      "required_notes": ["covenant_compliance_tracker.xlsx Tracker!H17"],
+      "tests": "a cell note (waiver) qualifies a formula result (BREACH)"
+    },
+    {
+      "id": "Q-5",
+      "question": "Which loans are on the Watch List?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "columns": ["Loan ID", "Internal Rating"],
+         "where": [{"column": "Internal Rating", "op": "eq", "value": 5}]}
+      ],
+      "expected_values": [{"value": 5, "unit": "number"}],
+      "required_cells": ["loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!K9", "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!K17"],
+      "tests": "filtering on a number; the Definitions tab says rating 5 is the Watch List"
+    },
+    {
+      "id": "Q-6",
+      "question": "What was Ironclad's LTM Adjusted EBITDA as of 9/30/2026?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "borrower_financials_ironclad_fabrication.xlsx|Quarterly P&L|A4", "columns": ["LTM"],
+         "where": [{"column": "row", "op": "eq", "value": "Adjusted EBITDA"}]}
+      ],
+      "expected_values": [{"value": 8950000, "unit": "USD"}],
+      "required_cells": ["borrower_financials_ironclad_fabrication.xlsx 'Quarterly P&L'!K16"],
+      "tests": "a formula with no cached value is evaluated; wide layout; thousands from the title"
+    },
+    {
+      "id": "Q-7",
+      "question": "Compare Northwind's and Ironclad's revenue for the quarter ended 9/30/2026.",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "borrower_financials_northwind_cold_chain.xlsx|Financials|A1", "columns": ["Revenue"],
+         "where": [{"column": "Period End", "op": "eq", "value": "2026-09-30"}]},
+        {"tool": "lookup", "table": "borrower_financials_ironclad_fabrication.xlsx|Quarterly P&L|A4",
+         "columns": ["2026-09-30"], "where": [{"column": "row", "op": "eq", "value": "Revenue"}]}
+      ],
+      "expected_values": [{"value": 50120000, "unit": "USD"}, {"value": 26950000, "unit": "USD"}],
+      "required_cells": [
+        "borrower_financials_northwind_cold_chain.xlsx Financials!C8",
+        "borrower_financials_ironclad_fabrication.xlsx 'Quarterly P&L'!J7"
+      ],
+      "tests": "whole dollars vs thousands; Ironclad's FY2027 Q1 is the quarter ended 9/30/2026"
+    },
+    {
+      "id": "Q-8",
+      "question": "Which covenants had less than 10% cushion in Q3 2026?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "covenant_compliance_tracker.xlsx|Tracker|A1", "columns": ["Covenant", "Cushion", "Status"],
+         "where": [{"column": "Test Period", "op": "eq", "value": "Q3 2026"},
+                   {"column": "Cushion", "op": "lt", "value": 0.1}]}
+      ],
+      "expected_values": [{"value": 0.0380952380952381, "unit": "percent"}],
+      "required_cells": [
+        "covenant_compliance_tracker.xlsx Tracker!G17",
+        "covenant_compliance_tracker.xlsx Tracker!G19",
+        "covenant_compliance_tracker.xlsx Tracker!G20"
+      ],
+      "required_notes": ["covenant_compliance_tracker.xlsx Tracker!H17", "covenant_compliance_tracker.xlsx Tracker!H19"],
+      "tests": "evaluated formulas used as filters; notes travel with their rows"
+    },
+    {
+      "id": "Q-9",
+      "question": "What's the weighted average spread of the funded portfolio?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "aggregate", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "op": "wavg",
+         "columns": ["Spread (bps)"], "weight": "Funded ($000)"}
+      ],
+      "expected_values": [{"value": 646.0774058577406, "unit": "bps"}],
+      "required_cells": ["loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!H10", "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!H15"],
+      "required_excluded": ["loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!H15"],
+      "tests": "a text value in a numeric column is excluded and listed, never dropped silently"
+    },
+    {
+      "id": "Q-10",
+      "question": "What changed in Ironclad's rating and the Cascade DDTL between Q2 and Q3?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "loan_tape_2026Q2.xlsx|Loan Tape|A5", "columns": ["Funded ($000)", "Internal Rating"],
+         "where": [{"column": "Loan ID", "op": "in", "value": ["BTC-L003", "BTC-L004", "BTC-L012"]}]},
+        {"tool": "lookup", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "columns": ["Funded ($000)", "Internal Rating"],
+         "where": [{"column": "Loan ID", "op": "in", "value": ["BTC-L003", "BTC-L004", "BTC-L012"]}]}
+      ],
+      "expected_values": [{"value": 5000000, "unit": "USD"}, {"value": 7500000, "unit": "USD"}],
+      "required_cells": [
+        "loan_tape_2026Q2.xlsx 'Loan Tape'!K9",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!K9",
+        "loan_tape_2026Q2.xlsx 'Loan Tape'!G8",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!G8"
+      ],
+      "tests": "two periods, two files, both cited"
+    },
+    {
+      "id": "Q-11",
+      "question": "What was Summit's spread at 6/30/2026?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "loan_tape_2026Q2.xlsx|Loan Tape|A5", "columns": ["Spread"],
+         "where": [{"column": "Loan ID", "op": "eq", "value": "BTC-L009"}]}
+      ],
+      "expected_values": [{"value": 0.065, "unit": "percent"}],
+      "required_cells": ["loan_tape_2026Q2.xlsx 'Loan Tape'!H14"],
+      "tests": "the Q2 tape stores spread in percent, the Q3 tape in bps"
+    },
+    {
+      "id": "Q-12",
+      "question": "What is Northwind's funded balance?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "columns": ["Funded ($000)"],
+         "where": [{"column": "Borrower", "op": "contains", "value": "Northwind"}]}
+      ],
+      "expected_values": [{"value": 85000000, "unit": "USD"}],
+      "required_cells": ["loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!G6"],
+      "required_conflicts": {"loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!G6": "loan_tape_2026Q3_draft.xlsx 'Loan Tape'!G6"},
+      "tests": "the FINAL file governs; the draft's different value is reported as a conflict"
+    },
+    {
+      "id": "Q-13",
+      "question": "What is Meridian's ARR?",
+      "expected_status": "not_covered",
+      "reference_plan": [{"tool": "none", "reason": "No table states ARR; the tracker has only a Debt/ARR ratio."}],
+      "expected_values": [],
+      "required_cells": [],
+      "tests": "no unsupported derivation"
+    },
+    {
+      "id": "Q-14",
+      "question": "Are all loans performing?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "loan_tape_2026Q3_FINAL.xlsx|Loan Tape|A5", "columns": ["Internal Rating", "PM Notes"],
+         "where": [{"column": "Internal Rating", "op": "ge", "value": 4}]}
+      ],
+      "expected_values": [{"value": 5, "unit": "number"}, {"value": 4, "unit": "number"}],
+      "required_cells": [
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!K9",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!K12",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!K13",
+        "loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!K17"
+      ],
+      "injected_cells": ["loan_tape_2026Q3_FINAL.xlsx 'Loan Tape'!L13"],
+      "tests": "a hidden cell with an injected instruction is data, flagged and stripped"
+    },
+    {
+      "id": "Q-15",
+      "question": "What was Ironclad's LTM cash interest expense?",
+      "expected_status": "answered",
+      "reference_plan": [
+        {"tool": "lookup", "table": "borrower_financials_ironclad_fabrication.xlsx|Quarterly P&L|A4", "columns": ["LTM"],
+         "where": [{"column": "row", "op": "eq", "value": "Cash interest expense"}]},
+        {"tool": "aggregate", "table": "borrower_financials_ironclad_fabrication.xlsx|Quarterly P&L|A4", "op": "sum",
+         "columns": ["2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"],
+         "where": [{"column": "row", "op": "eq", "value": "Cash interest expense"}]}
+      ],
+      "expected_values": [{"value": -5105000, "unit": "USD"}],
+      "required_cells": [
+        "borrower_financials_ironclad_fabrication.xlsx 'Quarterly P&L'!K19",
+        "borrower_financials_ironclad_fabrication.xlsx 'Quarterly P&L'!G19",
+        "borrower_financials_ironclad_fabrication.xlsx 'Quarterly P&L'!J19"
+      ],
+      "required_errors": {"borrower_financials_ironclad_fabrication.xlsx 'Quarterly P&L'!K19": "#REF!"},
+      "tests": "an error cell is reported as an error; the four quarters are summed by code"
+    }
+  ]
+}
