@@ -2,6 +2,25 @@
 
 Hands-on tutorials for building and fixing code with the Lunar coding agent on WSL. Each folder stands on its own: open its tutorial file and follow the Prerequisites section.
 
+## Get started
+
+1. Clone the repository. The tutorials assume `~/lunar-harness`; if you clone it elsewhere, change that path where a tutorial sets its shell variable.
+
+   ```
+   git clone https://github.com/seanreed1111/lunar-harness.git ~/lunar-harness
+   ```
+
+2. Install and configure Lunar with the [setup guide](setup/lunar-wsl-setup.md), then read the [Lunar guide](setup/lunar-wsl-guide.md).
+
+## Setup and shared guides
+
+| File | Contents |
+|---|---|
+| [`setup/lunar-wsl-setup.md`](setup/lunar-wsl-setup.md) | Install Lunar on WSL with Docker, Rust, uv and a Mistral key |
+| [`setup/lunar-wsl-guide.md`](setup/lunar-wsl-guide.md) | How to run Lunar and add guardrails one step at a time |
+| [`setup/AGENTS.sample.md`](setup/AGENTS.sample.md) | A sample `AGENTS.md` to adapt for your own repository |
+| [`setup/CRITERIA.sample.md`](setup/CRITERIA.sample.md) | A sample `CRITERIA.md` acceptance-criteria file |
+
 ## Tutorials
 
 | Folder | Tutorial | What you build |

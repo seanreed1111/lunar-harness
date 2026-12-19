@@ -3,7 +3,7 @@
 **Version:** 1.1 · **Last updated:** 2026-12-18 · **Tested with:** Lunar `60c387c9`, uv 0.14.0, Python 3.14 (requires 3.12+)
 
 This tutorial walks you through building the running example from
-[the controlled-harness design guide](../../../docs/claude-blue-torch-controlled-llm-harness-design-and-testing-guide.md)
+a controlled-harness design guide (not included in this repository)
 with Lunar as your coding agent. That example is the harness that answers credit-exposure questions about Acme Corp, Globex and Initech, with known-answer cases KA-1 to KA-6. You write the spec and the tests; Lunar writes the code one slice at a time; you review every diff and run every check yourself. At the end you have the harness, 91 passing tests, a live end-to-end run against Mistral, stage-by-stage evaluation counts, and a decision log for the debrief.
 
 Every answer the harness gives names its original sources: for each citation, the file, the line numbers and the exact text of the record it relied on. That starts in slice 1, before any model code exists, and section 2 shows what it looks like.
@@ -128,7 +128,7 @@ Allow about 3 to 4 hours the first time. That is roughly the length of the real 
 
 ## 3. Prerequisites
 
-You need everything from [Lunar WSL setup](../../setup/lunar-wsl-setup.md): WSL Ubuntu, Rust, Lunar, uv, and the Mistral key in a `chmod 600` file read by `key_cmd`. Check each one:
+You need everything from [Lunar WSL setup](../setup/lunar-wsl-setup.md): WSL Ubuntu, Rust, Lunar, uv, and the Mistral key in a `chmod 600` file read by `key_cmd`. Check each one:
 
 **shell, tab 1**
 
@@ -142,10 +142,10 @@ grep -n 'defaults\|key_cmd' ~/.lunar/control/init.lua   # mistral provider, medi
 echo "${EDITOR:-unset}"                             # set it: export EDITOR=vim
 ```
 
-Set two shell variables in **both** tabs (add them to `~/.bashrc` so new tabs get them):
+Set two shell variables in **both** tabs (add them to `~/.bashrc` so new tabs get them). If you cloned this repository somewhere other than `~/lunar-harness`, change the first path:
 
 ```bash
-echo 'export RX=$HOME/python-programs-linux/blue-torch-capital-interview-linux/lunar-harness/tutorials/running-example-demo' >> ~/.bashrc
+echo 'export RX=$HOME/lunar-harness/running-example-demo' >> ~/.bashrc
 echo 'export HX=$HOME/code/exposure-harness' >> ~/.bashrc
 source ~/.bashrc
 ls $RX/kit $RX/data
@@ -1057,4 +1057,4 @@ Each one is a full slice loop: you write the criteria and the test first, commit
 - The live tests and the live evaluation (slice 7), including the live source-reference check, were not run, because they need your key and cost tokens. Run them during your rehearsal.
 - The `/context` line count for `AGENTS.md` is the file's length (152 lines); the exact display may differ.
 
-**Sources:** the design guide named at the top (running example, code, tests); [Lunar WSL guide](../../setup/lunar-wsl-guide.md) and [setup](../../setup/lunar-wsl-setup.md) (Lunar keys, commands, limits); [price-bug tutorial](../price-bug/price-bug-tutorial/lunar-checkout-price-bug-tutorial-wsl-v3.md) (tutorial format); `setup/AGENTS.sample.md` and `setup/CRITERIA.sample.md` (rule and spec structure); `lunar --help` from build `60c387c9`; PyPI for package versions on 2026-12-18.
+**Sources:** the design guide named at the top (running example, code, tests); [Lunar WSL guide](../setup/lunar-wsl-guide.md) and [setup](../setup/lunar-wsl-setup.md) (Lunar keys, commands, limits); [price-bug tutorial](../price-bug/price-bug-tutorial/lunar-checkout-price-bug-tutorial-wsl-v3.md) (tutorial format); `setup/AGENTS.sample.md` and `setup/CRITERIA.sample.md` (rule and spec structure); `lunar --help` from build `60c387c9`; PyPI for package versions on 2026-12-18.

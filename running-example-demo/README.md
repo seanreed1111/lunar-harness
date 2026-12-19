@@ -1,6 +1,6 @@
 # Running example demo: build the controlled exposure harness with Lunar
 
-This folder holds a hands-on tutorial, [lunar-exposure-harness-tutorial-wsl.md](lunar-exposure-harness-tutorial-wsl.md). You use Lunar, with Mistral as the model, to build the running example from [the controlled-harness design guide](../../../docs/claude-blue-torch-controlled-llm-harness-design-and-testing-guide.md). That example is a harness that answers credit-exposure questions over a small, fictional dataset. Code does the exact work, the model only picks a tool and phrases the answer, and every answer names its original sources.
+This folder holds a hands-on tutorial, [lunar-exposure-harness-tutorial-wsl.md](lunar-exposure-harness-tutorial-wsl.md). You use Lunar, with Mistral as the model, to build the running example from a controlled-harness design guide (not included in this repository). That example is a harness that answers credit-exposure questions over a small, fictional dataset. Code does the exact work, the model only picks a tool and phrases the answer, and every answer names its original sources.
 
 You write the spec and the tests. Lunar writes the code, one slice at a time. You review every diff and run every check yourself. Allow 3 to 4 hours the first time, which is about the length of the real assessment.
 
@@ -180,6 +180,6 @@ What was run against a reference implementation, and what was not run: the Lunar
 
 ## Related material
 
-- [Lunar WSL setup](../../setup/lunar-wsl-setup.md) and [Lunar WSL guide](../../setup/lunar-wsl-guide.md): installing and configuring Lunar, which section 3 relies on.
+- [Lunar WSL setup](../setup/lunar-wsl-setup.md) and [Lunar WSL guide](../setup/lunar-wsl-guide.md): installing and configuring Lunar, which section 3 relies on.
 - [Price-bug tutorial](../price-bug/price-bug-tutorial/lunar-checkout-price-bug-tutorial-wsl-v3.md): a smaller Lunar tutorial in the same format.
-- [AGENTS.sample.md](../../setup/AGENTS.sample.md) and [CRITERIA.sample.md](../../setup/CRITERIA.sample.md): general templates for the kit's rules and spec.
+- [AGENTS.sample.md](../setup/AGENTS.sample.md) and [CRITERIA.sample.md](../setup/CRITERIA.sample.md): general templates for the kit's rules and spec.

@@ -49,10 +49,10 @@ To start over at any time, delete `workspace/` and clone the starter bundles aga
 You need:
 
 - Lunar installed and on your PATH (`lunar --help` works).
-- A shell variable `PB` pointing at the `price-bug/` folder, set for every terminal tab you open:
+- A shell variable `PB` pointing at the `price-bug/` folder, set for every terminal tab you open (if you cloned this repository somewhere other than `~/lunar-harness`, change the path):
 
   ```
-  echo 'export PB=$HOME/python-programs-linux/blue-torch-capital-interview-linux/lunar-harness/tutorials/price-bug' >> ~/.bashrc
+  echo 'export PB=$HOME/lunar-harness/price-bug' >> ~/.bashrc
   source ~/.bashrc
   ```
 

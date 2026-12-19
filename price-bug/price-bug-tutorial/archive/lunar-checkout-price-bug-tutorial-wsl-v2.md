@@ -473,8 +473,8 @@ On the test machine, `/context` showed:
 ```
 files  AGENTS.md  8 lines
 # Stack
-- api: `/home/seanr/work/shop-api` — Checkout API and price calculation
-- web: `/home/seanr/work/shop-api/../shop-web` — Checkout UI that displays API prices
+- api: `/home/you/work/shop-api` — Checkout API and price calculation
+- web: `/home/you/work/shop-api/../shop-web` — Checkout UI that displays API prices
 ```
 
 Lunar keeps the `..` in the path instead of cleaning it up. That is fine: it still points at `~/work/shop-web` . What you must not see is `/mnt/c` or a Windows path. 
@@ -641,7 +641,7 @@ This section records what was run on 2026-12-18, so you can see which claims are
 
 |**Step**|**Result**|
 |---|---|
-|3.1 shell checks|✅<br>`/home/seanr`; kernel<br>`6.18.58.1-microsoft-standard-WSL2`|
+|3.1 shell checks|✅<br>`/home/you`; kernel<br>`6.18.58.1-microsoft-standard-WSL2`|
 |3.2 clone into<br>`~/work`,<br>`autocrlf`<br>`input`, CRLF check|✅clean status, no<br>`w/crlf`files|
 |3.3 Rust and Lunar|❌first try: no<br>`cc`,<br>`sudo`needed for<br>`build-essential`.✅after that:<br>built in about 40 s,<br>`lunar --help`works|
 |3.4<br>`EDITOR=nano`|✅set in interactive shells|

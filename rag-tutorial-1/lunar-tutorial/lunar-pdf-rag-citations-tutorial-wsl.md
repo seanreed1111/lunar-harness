@@ -58,7 +58,7 @@ rag-tutorial-1/
 
 `pdf-rag` is a git repository with one commit and no remote. You create `AGENTS.md` in step 4.
 
-**The loop for every pass.** Each pass follows the trust loop from the [Lunar guide](../../../setup/lunar-wsl-guide.md#2-adding-guardrails-one-step-at-a-time):
+**The loop for every pass.** Each pass follows the trust loop from the [Lunar guide](../../setup/lunar-wsl-guide.md#2-adding-guardrails-one-step-at-a-time):
 
 1. Copy the pass's tests in, watch them fail, and commit them. Lunar can't weaken a test you've already committed without the change showing in `git status`.
 2. Prompt Lunar for that pass only.
@@ -81,11 +81,11 @@ To start over at any time, delete `workspace/` and clone the starter bundle agai
 
 You need:
 
-- Lunar installed and set up with Mistral, as in the [setup guide](../../../setup/lunar-wsl-setup.md). Check that `lunar --help` works.
-- A shell variable `RT` pointing at the `rag-tutorial-1/` folder, for every terminal tab:
+- Lunar installed and set up with Mistral, as in the [setup guide](../../setup/lunar-wsl-setup.md). Check that `lunar --help` works.
+- A shell variable `RT` pointing at the `rag-tutorial-1/` folder, for every terminal tab (if you cloned this repository somewhere other than `~/lunar-harness`, change the path):
 
   ```
-  echo 'export RT=$HOME/python-programs-linux/blue-torch-capital-interview-linux/lunar-harness/tutorials/rag-tutorial-1' >> ~/.bashrc
+  echo 'export RT=$HOME/lunar-harness/rag-tutorial-1' >> ~/.bashrc
   source ~/.bashrc
   ```
 
@@ -600,7 +600,7 @@ Don't let Lunar run `pdf-rag`: `AGENTS.md` forbids it, because it spends money, 
 
 ## Sources
 
-- Lunar's [README](https://github.com/gszr/lunar), [configuration](https://github.com/gszr/lunar/blob/main/docs/configuration.md), [context](https://github.com/gszr/lunar/blob/main/docs/context.md) and [tools](https://github.com/gszr/lunar/blob/main/docs/tools.md) docs, as summarized in the [Lunar guide](../../../setup/lunar-wsl-guide.md).
+- Lunar's [README](https://github.com/gszr/lunar), [configuration](https://github.com/gszr/lunar/blob/main/docs/configuration.md), [context](https://github.com/gszr/lunar/blob/main/docs/context.md) and [tools](https://github.com/gszr/lunar/blob/main/docs/tools.md) docs, as summarized in the [Lunar guide](../../setup/lunar-wsl-guide.md).
 - The LangChain 1.7 `create_agent` structured-output code (`ToolStrategy`, `handle_errors`), read in the installed package on 2026-12-18.
 - The design, the requirement IDs, and most of the code come from the guide and the requirements in [`../docs/`](../docs/).
 

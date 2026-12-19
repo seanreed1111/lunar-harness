@@ -237,7 +237,7 @@ leaves the rest as extensions (section 25).
 
 ## 5. Prerequisites
 
-You need everything from [Lunar WSL setup](../../setup/lunar-wsl-setup.md): WSL Ubuntu, Rust, Lunar,
+You need everything from [Lunar WSL setup](../setup/lunar-wsl-setup.md): WSL Ubuntu, Rust, Lunar,
 uv, and the Mistral key in a `chmod 600` file read by `key_cmd`. Check each one:
 
 **shell, tab 1**
@@ -252,10 +252,10 @@ grep -n 'defaults\|key_cmd' ~/.lunar/control/init.lua   # mistral provider, medi
 echo "${EDITOR:-unset}"                             # set it: export EDITOR=vim
 ```
 
-Set two shell variables in **both** tabs (add them to `~/.bashrc` so new tabs get them):
+Set two shell variables in **both** tabs (add them to `~/.bashrc` so new tabs get them). If you cloned this repository somewhere other than `~/lunar-harness`, change the first path:
 
 ```bash
-echo 'export RE=$HOME/python-programs-linux/blue-torch-capital-interview-linux/lunar-harness/tutorials/rag-over-excel' >> ~/.bashrc
+echo 'export RE=$HOME/lunar-harness/rag-over-excel' >> ~/.bashrc
 echo 'export XQ=$HOME/code/excel-qa' >> ~/.bashrc
 source ~/.bashrc
 ls $RE/kit $RE/sample-data
@@ -1656,5 +1656,5 @@ implementation: the "starts with Total" totals rule (slice 4), the catalog missi
   without them, and cached values take precedence by design (X3).
 
 **Sources:** [the requirements](rag-over-excel-requirements.md); the [exposure-harness tutorial](../running-example-demo/lunar-exposure-harness-tutorial-wsl.md)
-and its kit (format, Lunar loop, model client criteria M1–M8); [Lunar WSL setup](../../setup/lunar-wsl-setup.md);
+and its kit (format, Lunar loop, model client criteria M1–M8); [Lunar WSL setup](../setup/lunar-wsl-setup.md);
 PyPI for package versions and licenses on 2026-12-18.
