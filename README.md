@@ -35,9 +35,7 @@ Hands-on tutorials for building and fixing code with the Lunar coding agent on W
 | Folder | Contents |
 |---|---|
 | [`lunar-noob-demo/`](lunar-noob-demo/) | A first look at Lunar: notes on how it works and the data it keeps |
-| [`lunar-retrieval-demo-claude/`](lunar-retrieval-demo-claude/) | Retrieval demo project skeleton (Claude variant) |
 | [`lunar-retrieval-demo-mistral/`](lunar-retrieval-demo-mistral/) | Retrieval demo project with search code and tests (Mistral variant) |
-| [`deprecated/`](deprecated/) | Old PDF versions of the price-bug tutorial, kept for reference |
 
 ## Starter repositories
 
