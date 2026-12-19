@@ -1,23 +1,59 @@
-# Lunar WSL setup: Ubuntu, Docker, Rust, Lunar, Mistral
+# Lunar WSL setup and usage: Ubuntu, Docker, Rust, Lunar, Mistral
 
 **Setup**
 
 Dec 18, 2026 · sean
 
-This is the install and setup half of the Lunar guide. For what Lunar is, how to run it day to day, the worked example, and the case-study workflow, see the [main guide](lunar-wsl-guide.md).
+This doc covers installing, configuring, and running Lunar day to day, plus the dos and don'ts. For the worked example and the case-study workflow, see the [main guide](lunar-wsl-guide.md).
 
 ## Contents
 
-1. [Why WSL only](#why-wsl-only)
-2. [Step 1: check WSL and the Ubuntu distro](#step-1-check-wsl-and-the-ubuntu-distro)
-3. [Step 2: install Docker Engine inside Ubuntu](#step-2-install-docker-engine-inside-ubuntu)
-4. [Step 3: build tools and Rust](#step-3-build-tools-and-rust)
-5. [Step 4: install Lunar and record its commit](#step-4-install-lunar-and-record-its-commit)
-6. [Step 5: Python, uv, and the editor](#step-5-python-uv-and-the-editor)
-7. [Step 6: store the Mistral key outside every repo](#step-6-store-the-mistral-key-outside-every-repo)
-8. [Step 7: point Lunar at Mistral](#step-7-point-lunar-at-mistral)
-9. [Step 8: keep secrets out of commits](#step-8-keep-secrets-out-of-commits)
-10. [Step 9: verify every layer](#step-9-verify-every-layer)
+1. [What Lunar is, and how sure this guide is](#what-lunar-is-and-how-sure-this-guide-is)
+2. [Why WSL only](#why-wsl-only)
+3. [Step 1: check WSL and the Ubuntu distro](#step-1-check-wsl-and-the-ubuntu-distro)
+4. [Step 2: install Docker Engine inside Ubuntu](#step-2-install-docker-engine-inside-ubuntu)
+5. [Step 3: build tools and Rust](#step-3-build-tools-and-rust)
+6. [Step 4: install Lunar and record its commit](#step-4-install-lunar-and-record-its-commit)
+7. [Step 5: Python, uv, and the editor](#step-5-python-uv-and-the-editor)
+8. [Step 6: store the Mistral key outside every repo](#step-6-store-the-mistral-key-outside-every-repo)
+9. [Step 7: point Lunar at Mistral](#step-7-point-lunar-at-mistral)
+10. [Step 8: keep secrets out of commits](#step-8-keep-secrets-out-of-commits)
+11. [Step 9: verify every layer](#step-9-verify-every-layer)
+12. [How to run Lunar (quick start)](#how-to-run-lunar-quick-start)
+13. [Dos and don'ts](#dos-and-donts)
+
+---
+
+## What Lunar is, and how sure this guide is
+
+This guide runs Lunar (gszr/lunar), an open-source terminal coding harness, entirely inside WSL on Windows 11. The agent, Python, git, and Docker Engine all live in one Ubuntu distro, and nothing Docker-related is installed on the Windows side. The case-study brief names the exact setup, so the brief wins wherever it differs from this guide.
+
+Lunar is a Rust program run in a terminal. A Rust host owns the screen, the connection to the model, and four tools:
+
+- `read`
+- `write`
+- `edit`
+- `bash`
+
+A Lua file tells it which models and providers to use.
+
+Lunar has no plan mode, no sub-agents, and no approval prompts, so model shell commands run without asking you first. It is MIT licensed, written by Guilherme Salazar, and is an early, small project: version `0.1.0` in `Cargo.toml`, no tagged releases, and 21 GitHub stars.
+
+Everything that makes the output trustworthy—scope, review, tests, and a record of decisions—is your responsibility.
+
+| Fact | Status | Where from |
+|---|---|---|
+| Runs on macOS and Linux; called early software | Confirmed | README |
+| Windows support | Not mentioned. Config commands run through `sh -c`, so run Lunar in WSL | Inferred |
+| Install with `cargo install --git https://github.com/gszr/lunar` (or Homebrew on macOS) | Confirmed | README |
+| Four tools run in parallel, no approval prompts; shell commands time out after 60 seconds; after 100 rounds you type `continue` | Confirmed | Tools doc |
+| Config at `~/.lunar/control/init.lua`; project override at `.lunar/init.lua`; `LUNAR_HOME` moves the root | Confirmed | Configuration doc |
+| `init.lua` returns a table with `models`, `providers`, and `defaults`; providers take `key_name` or `key_cmd`, and `base_url` or `base_url_cmd` | Confirmed | Configuration doc |
+| Loads `AGENTS.md` from the current folder (else `~/.agents/AGENTS.md`), `CONTEXT.md` in full, and skill summaries from `.agents/skills/*/SKILL.md` | Confirmed | Context doc |
+| Mistral is not named. Mistral serves an OpenAI-style chat-completions endpoint, so it should work as an `api = "completions"` provider | Inferred; untested | Mistral API format |
+| Lua is vendored and HTTP uses `ureq 3`, so no system Lua or OpenSSL should be needed | Inferred | `Cargo.toml` |
+
+If the brief means another product, such as Mistral Vibe, the usage advice still applies unchanged.
 
 ---
 
@@ -254,4 +290,122 @@ Lunar, Python, and Docker Engine all live in Ubuntu under WSL. Windows hosts the
 
 ---
 
-Next: [How to run Lunar (quick start)](lunar-wsl-guide.md#how-to-run-lunar-quick-start) in the main guide.
+## How to run Lunar (quick start)
+
+Lunar is not a Windows program, a VS Code extension, or a web page. It is a full-screen terminal app that you start by typing `lunar` in an Ubuntu (WSL) terminal. Once the setup above is done, this is the whole routine:
+
+1. **Open an Ubuntu terminal.** Use the Ubuntu app, Windows Terminal's Ubuntu tab, or the terminal inside VS Code after `code .` from Ubuntu. A PowerShell prompt will not work. The prompt should look like `<you>@<machine>:~$`.
+2. **Go to your project folder** (under `~/code`, not `/mnt/c`):
+
+   ```bash
+   cd ~/code/<your-project>
+   ```
+
+   Lunar works on the folder you start it in. It reads and writes files there, and it loads `AGENTS.md` from there.
+3. **Start it:**
+
+   ```bash
+   lunar
+   ```
+
+   If you get `command not found`, run `source "$HOME/.cargo/env"` or open a new terminal. Lunar lives in `~/.cargo/bin`.
+4. **Type a prompt and press Enter.** The screen is a transcript with a prompt box at the bottom. Type plain English, for example `create hello.py that prints OK and run it with python3`. Watch the transcript as the model reads files, edits them, and runs commands. There is no approval step.
+5. **Check the result outside Lunar.** Open a second Ubuntu terminal in the same folder and run `git status` and `git diff`.
+6. **Quit with `Ctrl+D`.**
+
+### Keys you need
+
+| Key | What it does |
+|---|---|
+| Enter | Send the prompt |
+| Shift+Enter or Ctrl+J | New line in the prompt box |
+| Esc | Stop the model mid-turn, or clear the prompt box |
+| Ctrl+D | Quit (works at any time) |
+| PageUp / PageDown or mouse wheel | Scroll the transcript |
+| Tab, then Enter | Pick from the `/` command list, or from `@` file paths |
+| `@` then part of a name | Insert a file path in your prompt (the path only, not the contents) |
+
+### Slash commands
+
+Type `/` at the start of the prompt box to see the list. The ones you will use:
+
+| Command | What it does |
+|---|---|
+| `/help` | List every command |
+| `/model` | Choose among the models defined in `init.lua` |
+| `/config` | Edit `~/.lunar/control/init.lua` in your editor and reload it on exit |
+| `/request slim` | Show the exact request the next prompt will send (may include the key; check before pasting) |
+| `/context` | Show where your tokens are going |
+| `/compact` | Shrink a long conversation so it fits the context window |
+| `/new` | Start a fresh conversation in the same folder |
+| `/resume` | Search and reopen an earlier conversation |
+| `/btw <question>` | Ask a side question while the model is working |
+| `/quit` or `/q` | Quit |
+
+Lunar calls each saved conversation a mission. They are stored as files under `~/.lunar`.
+
+Lunar never compacts on its own. Watch `/context`, and run `/compact` or start a fresh session with `/new` when a conversation nears the context window.
+
+Lunar's shell commands time out after 60 seconds. Run long jobs yourself in a second Ubuntu terminal, including Docker builds, Compose startup, and full test runs, and paste only the result the agent needs back into the prompt.
+
+### Starting Lunar again later
+
+```bash
+lunar -c                  # continue the latest conversation for this folder
+lunar -m                  # open the list of past conversations
+lunar -m "fix login"      # resume one by its name
+lunar --debug             # also log raw model requests to ~/.lunar/recorder/debug.log
+```
+
+Plain `lunar` always starts a new conversation.
+
+### If it does not work
+
+| What you see | Likely cause and fix |
+|---|---|
+| `lunar: command not found` | Run `source "$HOME/.cargo/env"`, or reinstall ([step 4](#step-4-install-lunar-and-record-its-commit)) |
+| Lunar exits with a config error before the screen opens | Mistake in `init.lua`. Fix it with `nano ~/.lunar/control/init.lua`, then rerun |
+| A 401 or "unauthorized" error in the transcript | The key file is empty or wrong. Redo [step 6](#step-6-store-the-mistral-key-outside-every-repo), then rerun the curl test in [step 9](#step-9-verify-every-layer) |
+| A 404 or "model not found" error | The `id` in `init.lua` is wrong. Pick another with `/model`, or check it against `GET /v1/models` |
+| Garbled screen or keys not working | Use a modern terminal such as Windows Terminal, not the legacy console window |
+| Alt+Shift shortcuts do nothing | Your terminal is capturing them. Use the `/` commands instead |
+
+---
+
+## Dos and don'ts
+
+### Do
+
+- Run Lunar, git, uv, and Docker in the same WSL distro.
+- Keep the repository on the Linux file system under `~/code`.
+- Install Docker Engine from Docker's apt repository inside Ubuntu.
+- Verify `docker run --rm hello-world` works without `sudo`.
+- Commit before every prompt and read every diff before accepting it.
+- Write acceptance criteria and tests before asking for code.
+- Set the model and base URL exactly as the brief names them.
+- Confirm the setup with `/model` and `/request slim`.
+- Keep the key in a `chmod 600` file read by `key_cmd`.
+- Use a dedicated key with a spending limit.
+- Give each prompt one slice of work and an explicit stop condition.
+- Run builds and long test runs in a second Ubuntu terminal.
+- Log every real decision with time, options, choice, reason, and evidence.
+- Record tool versions and the Lunar commit before the assessment.
+- Keep the verified build for the assessment.
+
+### Don't
+
+- Don't run Lunar from PowerShell, Git Bash, or a repository under `/mnt/c`.
+- Don't install Docker Desktop next to Docker Engine in WSL.
+- Don't let the agent edit tests.
+- Don't let the agent run containers.
+- Don't let the agent run `git commit`, push, or reset.
+- Don't accept “all tests pass” from the agent; run `pytest` yourself.
+- Don't paste `/request` output or logs anywhere before checking for the key.
+- Don't put a key in `init.lua`, a committed `.env`, or your shell history.
+- Don't start Lunar in a repository whose `.lunar/init.lua` you haven't read.
+- Don't reinstall Lunar from `main` on the morning of the test.
+- Don't use Claude Code, Codex, or Cursor unless the brief allows it.
+
+---
+
+Next: [The running example](lunar-wsl-guide.md#1-the-running-example-version-1) in the main guide.
