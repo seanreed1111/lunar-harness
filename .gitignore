@@ -23,9 +23,6 @@ node_modules/
 # Readers create these working copies from starter-repos/*.bundle
 /*/workspace/
 
-# Per-tutorial beads tracker state, kept local only
-/lunar-retrieval-demo-claude/.beads/
-
 # OS / editor
 .DS_Store
 Thumbs.db
